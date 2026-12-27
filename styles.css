@@ -723,7 +723,7 @@ body.is-locked main > :not(#hero) { display: none !important; }
   width: 100%;
   transform: translateY(max(-15%, -3svh));
 }
-.family-artwork .family-message { top: 10%; }
+.family-artwork .family-message { top: max(24%, calc(28.34cqw + 12px)); }
 
 
 
