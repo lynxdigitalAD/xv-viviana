@@ -716,13 +716,7 @@ body.is-locked main > :not(#hero) { display: none !important; }
   height: 0;
   line-height: 0;
 }
-.section-transition--cover .section-divider {
-  position: absolute;
-  top: 5px;
-  left: 0;
-  width: 100%;
-  transform: translateY(-55%);
-}
+
 .family-artwork .family-message { top: max(14%, calc(16cqw + 12px)); }
 
 
@@ -741,20 +735,4 @@ body.is-locked main > :not(#hero) { display: none !important; }
   .hero { isolation: auto; }
   .hero.is-opening .hero-artwork, .hero.is-opening::after { animation: none; }
   .hero-artwork, .hero-image { -webkit-backface-visibility: visible; }
-}
-
-/* Espacio para el separador centrado sobre la unión de las fotografías. */
-.hero-artwork { --cover-divider-width: min(100vw, 56.28svh); }
-.hero .artwork-open {
-  bottom: max(5%, calc(var(--cover-divider-width) * .19 + 12px), env(safe-area-inset-bottom));
-}
-.hero-emblem {
-  bottom: calc(max(5%, calc(var(--cover-divider-width) * .19 + 12px), env(safe-area-inset-bottom)) + 40px);
-}
-@media (max-width: 640px) {
-  .hero-artwork { --cover-divider-width: min(100vw, 75svh); }
-  .section-transition--cover { width: min(100vw, 75svh); }
-}
-@media (max-width: 640px) and (orientation: landscape) {
-  .hero-emblem { width: min(65%, 45svh); }
 }
