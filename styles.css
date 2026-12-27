@@ -721,7 +721,7 @@ body.is-locked main > :not(#hero) { display: none !important; }
   top: 5px;
   left: 0;
   width: 100%;
-  transform: translateY(-67%);
+  transform: translateY(max(-15%, -3svh));
 }
 .family-artwork .family-message { top: 10%; }
 
