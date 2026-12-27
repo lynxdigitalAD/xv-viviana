@@ -724,8 +724,8 @@ body.is-locked main > :not(#hero) { display: none !important; }
   transform: translateY(-67%);
 }
 .family-artwork .family-message { top: 10%; }
-.hero .artwork-open { bottom: max(13%, env(safe-area-inset-bottom)); }
-.hero-emblem { bottom: calc(max(13%, env(safe-area-inset-bottom)) + 40px); }
+
+
 
 .dress-code-message {
   top: 24%;
