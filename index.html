@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
+  <link rel="icon" href="assets/optimized/balon-musica.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/optimized/portada-movil.webp" fetchpriority="high">
+  <style>
+    html, body { margin: 0; background: #08131f; }
+    .hero { min-height: 100vh; display: grid; place-items: center; }
+    .hero-artwork { position: relative; overflow: hidden; width: min(100vw, 56.28vh); aspect-ratio: 941 / 1672; background: #17243a url("assets/optimized/portada-movil.webp") center 40% / cover no-repeat; }
+    .hero-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    @media (max-width: 640px) {
+      .hero { display: flex; align-items: center; }
+      .hero-artwork { width: 100%; height: 100vh; height: 100svh; aspect-ratio: auto; }
+    }
+  </style>
+  <meta name="theme-color" content="#08131f">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Invitación a los XV años de Viviana.">
+  <title>XV años de Viviana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="codex/theme_reference.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css?v=separador-aprobado-5">
+  <link rel="stylesheet" href="rsvp.css?v=20261129-response-center">
+</head>
+<body class="is-locked">
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-artwork">
+        <img class="hero-image" alt="Fotografía de Viviana con vestido azul y mariposas." src="assets/optimized/portada-movil.webp" fetchpriority="high" data-fallback="assets/ana/portada-movil.jpg" onerror="this.onerror=null;this.src=this.dataset.fallback" width="738" height="1107">
+        <img class="hero-emblem" alt="" aria-hidden="true" src="assets/optimized/emblema-portada-viviana.webp" fetchpriority="high" data-fallback="assets/ana/emblema-portada-viviana.png" onerror="this.onerror=null;this.src=this.dataset.fallback" width="850" height="638">
+        <h1 class="sr-only" id="hero-title">Mis XV años de Viviana</h1>
+        <button class="artwork-hit artwork-open" id="open-invitation" type="button" aria-label="Abrir invitación" aria-pressed="false">Abrir invitación</button>
+        <span class="sr-only" id="open-status" aria-live="polite"></span>
+      </div>
+    </section>
+    <div class="section-transition section-transition--cover" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="wonderland-section family-art-section" id="family" aria-labelledby="family-name">
+      <div class="family-artwork">
+        <img  alt="Viviana sentada bajo un kiosco con su vestido y un balón de básquetbol." data-src="assets/ana/codigo-vestimenta.jpeg" decoding="async" width="1060" height="1600">
+        <div class="family-dedication">
+          <h2 id="family-name" class="sr-only">Dedicatoria de Viviana</h2>
+          <p class="family-message">Mi vida siempre ha estado llena de consejos, amor y apoyo por parte de mis padres, compartir este día tan especial junto a las personas que amas me hace mucha ilusión, por ello quiero que seas parte de este día tan especial y me ayudes a seguir escribiendo mi historia.</p>
+          <p class="family-parents-label">Con el amor y apoyo de mis padres</p>
+          <div class="family-names-frame">
+            <img  alt="" data-src="assets/optimized/viviana-marco-padres.webp" decoding="async" data-fallback="assets/ana/viviana-marco-padres.png" width="764" height="710">
+            <p class="family-parent-names">Carlos Greivin <span>&amp;</span> Ana María</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="wonderland-section countdown-section" id="countdown" aria-labelledby="countdown-title">
+      <div class="section-inner countdown-inner">
+        <h2 class="sr-only" id="countdown-title">Faltan</h2>
+        <div class="countdown-artwork">
+          <img class="countdown-artwork-image"  alt="Cancha de básquetbol al atardecer" data-src="assets/optimized/cuenta-regresiva-nueva.webp" decoding="async" data-fallback="assets/ana/cuenta-regresiva-nueva.png" width="864" height="1152">
+          <img class="countdown-title-image"  alt="La cuenta regresiva para mis XV años" data-src="assets/optimized/titulo-cuenta-regresiva.webp" decoding="async" data-fallback="assets/ana/titulo-cuenta-regresiva.png" width="1200" height="613">
+          <div class="countdown-overlay" role="timer" aria-live="off" aria-label="Cuenta regresiva para el 1 de mayo de 2027">
+            <div class="countdown-watch watch-days">
+              <img  alt="" data-src="assets/optimized/reloj-viviana.webp" decoding="async" data-fallback="assets/ana/reloj-viviana.png" width="924" height="1201">
+              <div class="watch-content"><span id="days" class="watch-number" data-clock="days">—</span><span class="watch-label" data-clock-label>Días</span></div>
+            </div>
+            <div class="countdown-watch watch-hours">
+              <img  alt="" data-src="assets/optimized/reloj-viviana.webp" decoding="async" data-fallback="assets/ana/reloj-viviana.png" width="924" height="1201">
+              <div class="watch-content"><span id="hours" class="watch-number" data-clock="hours">—</span><span class="watch-label" data-clock-label>Horas</span></div>
+            </div>
+            <div class="countdown-watch watch-minutes">
+              <img  alt="" data-src="assets/optimized/reloj-viviana.webp" decoding="async" data-fallback="assets/ana/reloj-viviana.png" width="924" height="1201">
+              <div class="watch-content"><span id="minutes" class="watch-number" data-clock="minutes">—</span><span class="watch-label" data-clock-label>Minutos</span></div>
+            </div>
+            <div class="countdown-watch watch-seconds">
+              <img  alt="" data-src="assets/optimized/reloj-viviana.webp" decoding="async" data-fallback="assets/ana/reloj-viviana.png" width="924" height="1201">
+              <div class="watch-content"><span id="seconds" class="watch-number" data-clock="seconds">—</span><span class="watch-label" data-clock-label>Segundos</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only">El gran día está por llegar…</p>
+      </div>
+    </section>
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="maps-section" id="locations" aria-labelledby="locations-title">
+      <img class="maps-background"  alt="Jardín de rosas encantado bajo la Vía Láctea, con un sendero hacia un castillo" data-src="assets/optimized/ubicacion.webp" decoding="async" data-fallback="assets/ana/ubicacion.png" width="941" height="1672">
+      <div class="maps-ui">
+        <div class="maps-card">
+          <h2 class="maps-title" id="locations-title"><img class="maps-custom-icon"  alt="" data-src="assets/optimized/emblema_dorado_de_corazón_y_filigrana.webp" decoding="async" data-fallback="assets/emblema_dorado_de_corazón_y_filigrana.png" width="300" height="300"><span>Mapas</span><img class="maps-custom-icon"  alt="" data-src="assets/optimized/flourish_dorado_victoriano_con_corazón.webp" decoding="async" data-fallback="assets/flourish_dorado_victoriano_con_corazón.png" width="300" height="300"></h2>
+          <h3 class="maps-reception-label">
+              <img class="maps-custom-icon"  alt="" data-src="assets/optimized/recepcion-lazo-dorado.webp" decoding="async" data-fallback="assets/ana/recepcion-lazo-dorado.png" width="300" height="274"><span>Recepción</span>
+            </h3>
+          <div class="maps-location-panel">
+            <div class="maps-location-details" id="maps-location-details" hidden>
+              <h3 id="maps-place-name"></h3>
+            </div>
+            <iframe class="maps-embed" data-src="https://maps.google.com/maps?cid=14857064277372560764&amp;output=embed" title="Mapa de la ubicación seleccionada" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <button class="map-control open-maps-control" id="open-maps" type="button" aria-label="Abrir en Maps" disabled>
+            <img class="maps-custom-icon"  alt="" data-src="assets/optimized/mapas-lazo-dorado.webp" decoding="async" data-fallback="assets/ana/mapas-lazo-dorado.png" width="300" height="200"><span>Abrir en Maps</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="itinerary-section" id="itinerary" aria-label="Itinerario de la celebración">
+      <img class="itinerary-image"  alt="Viviana con su vestido en el jardín." data-src="assets/ana/galeria6.jpeg" decoding="async" width="1061" height="1590">
+      <img class="itinerary-title"  alt="Itinerario" data-src="assets/optimized/titulo-itinerario.webp" decoding="async" data-fallback="assets/ana/titulo-itinerario.png" width="1200" height="493"><div class="itinerary-layout"><img class="itinerary-program"  alt="Itinerario: 6:30 p. m. Recepción; 7:15 p. m. Entrada de quinceañera; 7:30 p. m. Vals y protocolos de coronación; 8:30 p. m. Brindis; 8:45 p. m. Cena; 10:00 p. m. Baile sorpresa y corte de pastel; 10:20 p. m. Baile abierto y Hora loca; 1:00 a. m. Cierre y tornamesa." data-src="assets/optimized/itinerario-programa.webp" decoding="async" data-fallback="assets/ana/itinerario-programa.png" width="1138" height="2080"></div>
+    </section>
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="dress-code-section" id="dress-code" aria-label="Código de vestimenta">
+      <img class="dress-code-background"  alt="Viviana de pie en el jardín con su vestido." data-src="assets/ana/itinerario.jpeg" decoding="async" width="1045" height="1552">
+      <img class="dress-code-title"  alt="Código de vestimenta" data-src="assets/optimized/titulo-codigo-vestimenta.webp" decoding="async" data-fallback="assets/ana/titulo-codigo-vestimenta.png" width="1200" height="740">
+      <img class="dress-code-symbols"  alt="Evitar los tonos rosa y azul." data-src="assets/optimized/vestimenta-monos-tachados.webp" decoding="async" data-fallback="assets/ana/vestimenta-monos-tachados.png" width="1200" height="1000">
+      <p class="dress-code-message">Para que nuestra festejada brille aún más en su gran día, les pedimos amablemente evitar vestir en tonos <span class="dress-code-pink">rosa</span> y <span class="dress-code-blue">azul</span>, ya que estos colores están reservados exclusivamente para ella.</p>
+    </section>
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    
+
+    <section class="wonderland-section gift-section" id="gift-table" aria-label="Mesa de regalos">
+      <img class="gift-section-image"  alt="Viviana de pie en el jardín con un balón de básquetbol." data-src="assets/ana/mesa-regalos.jpeg" decoding="async" width="1094" height="1600">
+      <img class="gift-table-decoration"  alt="Mesa de regalos con flores. Tu presencia es el regalo más importante. Si deseas tener un detalle conmigo, será recibido con mucho cariño." data-src="assets/optimized/mesa-regalos-decoracion.webp" decoding="async" data-fallback="assets/ana/mesa-regalos-decoracion.png" width="773" height="2033">
+    </section>
+  
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="wonderland-section invitation-guest-section" id="guest-pass" aria-labelledby="guest-pass-title">
+      <div class="guest-pass-inner">
+        <article class="guest-ticket" aria-label="Pase personalizado de invitación">
+          <span class="guest-ticket-kicker" id="guest-pass-title">Tu pase a la cancha</span>
+          <span class="guest-ticket-intro">Este pase para mis XV años está reservado para</span>
+          <span class="guest-name" id="guest-name">Familia invitada</span>
+          <div class="guest-pass-count" aria-label="Número de pases">
+            <span class="guest-passes-number" id="guest-passes">—</span>
+            <span class="guest-passes-label">PASES</span>
+          </div>
+          <span class="guest-ticket-note">Cada pase corresponde a una persona.</span>
+          <div class="guest-confirmation">
+            <h2 class="guest-confirmation-title">Confirmar asistencia</h2>
+            <div class="guest-confirmation-flourish" aria-hidden="true"><span>♥</span></div>
+            <p>Me encantará compartir mis XV años con ustedes. Confirmen su asistencia para celebrar juntos.</p>
+            <button class="guest-whatsapp-button guest-rsvp-primary" id="guest-confirm-automatic" type="button" disabled>Confirmar asistencia</button>
+            <p class="guest-rsvp-status" id="guest-rsvp-status" role="status" aria-live="polite"></p>
+            <button class="guest-whatsapp-button" id="guest-confirm-whatsapp" type="button" disabled>
+              <img class="whatsapp-custom-icon"  alt="" data-src="assets/optimized/icono-whatsapp-gotico-rubies.webp" decoding="async" data-fallback="assets/sections/icono-whatsapp-gotico-rubies.png" width="300" height="300">
+              <span>Confirmar por WhatsApp</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="config.js?v=pase-viviana-1"></script>
+  <script src="hero.js?v=carga-3"></script>
+  <script src="app.js?v=webkit-2"></script>
+  <script src="rsvp.js?v=20261129-response-center"></script>
+  
+  
+  
+</body>
+</html>

@@ -1,0 +1,19 @@
+#guest-pass [hidden], .guest-rsvp-modal [hidden] { display: none !important; }
+.guest-rsvp-primary { margin-bottom: .65rem; }
+#guest-rsvp-status:empty, #guest-rsvp-error:empty { display: none; }
+.guest-rsvp-modal:not([open]) { display: none; }
+dialog.guest-rsvp-modal { position: fixed; inset: 0; margin: auto; width: min(92vw, 560px); max-height: 90vh; max-height: 90dvh; overflow-y: auto; z-index: 1000; }
+.guest-rsvp-modal::backdrop { background: rgba(4, 10, 17, .84); }
+.guest-rsvp-form { display: grid; gap: 1rem; width: 100%; min-width: 0; }
+.guest-rsvp-form p { margin: .4rem 0; font-family: var(--font-serif); }
+.guest-rsvp-options { display: grid; gap: .8rem; margin: 0; padding: .8rem; border: 1px solid rgba(203, 216, 230, .54); border-radius: 12px; font-family: var(--font-serif); text-align: left; }
+.guest-rsvp-options label { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.guest-rsvp-options input { width: 20px; height: 20px; accent-color: #92cefa; }
+.guest-rsvp-counter { display: flex; justify-content: center; align-items: center; gap: 1.2rem; }
+.guest-rsvp-counter button { width: 48px; height: 48px; border: 1px solid rgba(203, 216, 230, .94); border-radius: 12px; color: inherit; background: #101d25; font: inherit; font-size: 1.5rem; cursor: pointer; }
+.guest-rsvp-counter button:disabled { opacity: .45; cursor: not-allowed; }
+.guest-rsvp-counter output { min-width: 2ch; color: #92cefa; font-family: var(--font-display); font-size: 2rem; }
+.guest-rsvp-modal :focus-visible { outline: 2px solid #9ed9ff; outline-offset: 3px; }
+.guest-rsvp-form > .guest-whatsapp-button { width: 100%; }
+
+.invitation-guest-section.is-responded { display: grid; align-items: center; }
