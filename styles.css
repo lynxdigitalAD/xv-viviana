@@ -952,3 +952,11 @@ body.is-locked main > :not(#hero) { display: none !important; }
 .family-artwork .family-message {
   top: 7%;
 }
+
+/* Acercar el borde izquierdo del vestido a la orilla del encuadre. */
+.family-artwork > img {
+  inset: 0 auto auto -6.5%;
+  width: 106.5%;
+  height: auto;
+  max-width: none;
+}
