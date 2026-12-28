@@ -989,11 +989,12 @@ body.is-locked main > :not(#hero) { display: none !important; }
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: clamp(7px, 2.1vw, 15px);
+  width: clamp(10px, 2.8vw, 20px);
   aspect-ratio: 1;
   opacity: 0;
   transform: translate(-50%, -50%) scale(.25);
-  background: radial-gradient(circle, var(--glint-core) 0 12%, var(--glint-color) 24%, transparent 68%);
+  background: radial-gradient(circle, var(--glint-core) 0 16%, var(--glint-color) 30%, transparent 72%);
+  filter: drop-shadow(0 0 4px var(--glint-color)) drop-shadow(0 0 7px var(--glint-color));
   animation: illustrated-glint var(--duration) ease-in-out var(--delay) infinite;
 }
 .art-glint::before, .art-glint::after {
@@ -1005,15 +1006,16 @@ body.is-locked main > :not(#hero) { display: none !important; }
   filter: drop-shadow(0 0 3px var(--glint-color));
   transform: translate(-50%, -50%);
 }
-.art-glint::before { width: 2px; height: 185%; }
-.art-glint::after { width: 185%; height: 2px; }
+.art-glint::before { width: 2px; height: 215%; }
+.art-glint::after { width: 215%; height: 2px; }
 .art-glints--itinerary .art-glint::before { width: 3px; height: 130%; }
-.art-glints--dress .art-glint { width: clamp(6px, 1.7vw, 12px); }
+.art-glints--dress .art-glint { width: clamp(8px, 2.2vw, 16px); }
 @keyframes illustrated-glint {
-  0%, 55%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
-  66% { opacity: .75; }
-  73% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-  86% { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+  0%, 35%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  49% { opacity: .8; }
+  62% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+  76% { opacity: .85; }
+  91% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
 }
 @media (prefers-reduced-motion: reduce) {
   .art-glints { display: none; }

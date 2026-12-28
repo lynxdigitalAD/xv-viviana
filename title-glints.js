@@ -1,10 +1,10 @@
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const titles = [
-    ['.hero-emblem', 'cover', [[.17,.43],[.39,.39],[.62,.57],[.27,.70],[.50,.83]]],
-    ['.countdown-title-image', 'countdown', [[.14,.34],[.49,.23],[.27,.61],[.77,.57],[.50,.88]]],
-    ['.itinerary-title', 'itinerary', [[.12,.44],[.48,.20],[.35,.51],[.71,.49],[.50,.80]]],
-    ['.dress-code-title', 'dress', [[.50,.15],[.35,.39],[.69,.53],[.25,.69],[.50,.88]]]
+    ['.hero-emblem', 'cover', [[.17,.43],[.39,.39],[.62,.57],[.27,.70],[.50,.83],[.72,.43]]],
+    ['.countdown-title-image', 'countdown', [[.14,.34],[.49,.23],[.27,.61],[.77,.57],[.50,.88],[.61,.34]]],
+    ['.itinerary-title', 'itinerary', [[.12,.44],[.48,.20],[.35,.51],[.71,.49],[.50,.80],[.23,.60]]],
+    ['.dress-code-title', 'dress', [[.50,.15],[.35,.39],[.69,.53],[.25,.69],[.50,.88],[.59,.66]]]
   ];
   for (const [selector, theme, points] of titles) {
     const img = document.querySelector(selector);
