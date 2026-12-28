@@ -160,3 +160,35 @@ body.is-revealing-cover main { visibility: hidden; }
 .envelope-screen .envelope-seal {
   will-change: transform, opacity;
 }
+
+/* Preserve the full portrait artwork on wide screens. */
+@media (min-aspect-ratio: 4/5) {
+  .envelope-screen {
+    isolation: isolate;
+    background: #e4e2ef;
+  }
+  .envelope-screen::before,
+  .envelope-screen::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .envelope-screen::before {
+    inset: -32px;
+    z-index: 0;
+    background: url("assets/optimized/fondo-apertura-viviana.png") center / cover no-repeat;
+    filter: blur(24px);
+  }
+  .envelope-screen::after {
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: min(100%, calc(100vh * 941 / 1672));
+    width: min(100%, calc(100dvh * 941 / 1672));
+    transform: translateX(-50%);
+    z-index: 1;
+    background: url("assets/optimized/fondo-apertura-viviana.png") center / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+}
