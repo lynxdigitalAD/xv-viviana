@@ -1,0 +1,76 @@
+.hero .envelope-trigger {
+  position: absolute;
+  z-index: 4;
+  bottom: max(3%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  width: 70%;
+  max-width: 350px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero .envelope-trigger:focus-visible { outline: 2px solid #e0efff; outline-offset: 5px; border-radius: 8px; }
+.hero .envelope-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.62;
+  perspective: 900px;
+  filter: drop-shadow(0 8px 10px rgba(9, 19, 46, .65));
+}
+.hero .envelope-letter {
+  position: absolute;
+  z-index: 1;
+  inset: 6% 10% 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #c9dced;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #28476c, #0b203b);
+  color: #f4e6f7;
+  font: italic 600 clamp(1.5rem, 6vw, 2.5rem)/1.1 Georgia, serif;
+  transition: transform .8s cubic-bezier(.2,.75,.25,1);
+}
+.hero .envelope-letter small { font: 600 .34em/1.3 Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+.hero .envelope-front, .hero .envelope-flap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.hero .envelope-front { z-index: 3; }
+.hero .envelope-flap { z-index: 4; transform-origin: 50% 0; backface-visibility: hidden; transition: transform .75s ease, z-index 0s .35s; }
+.hero .envelope-seal {
+  position: absolute;
+  z-index: 5;
+  width: 17%;
+  height: auto;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity .25s ease, transform .4s ease;
+}
+.hero .envelope-instruction {
+  color: #fff5fb;
+  font: italic 600 clamp(1rem, 4vw, 1.25rem)/1.3 Georgia, serif;
+  text-shadow: 0 1px 3px #15264b, 0 0 8px #15264b;
+}
+.hero .hero-emblem { bottom: 26%; width: 72%; max-width: 360px; }
+.hero .envelope-trigger.is-opening .envelope-flap { z-index: 1; transform: rotateX(180deg); }
+.hero .envelope-trigger.is-opening .envelope-letter { transform: translateY(-45%); }
+.hero .envelope-trigger.is-opening .envelope-seal,
+.hero .envelope-trigger.is-opening .envelope-instruction { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .envelope-trigger * { transition: none !important; }
+}

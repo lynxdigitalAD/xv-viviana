@@ -12,18 +12,22 @@ function unlockInvitation() {
   hero.classList.add("is-opened");
   document.body.classList.remove("is-locked");
   document.body.classList.add("is-opened");
-  openStatus.textContent = "La invitación está abierta.";
+  openStatus.textContent = "La invitaciÃ³n estÃ¡ abierta.";
 }
 
 openButton.addEventListener("click", () => {
-  unlockInvitation();
+  if (openButton.classList.contains("is-opening")) return;
+  openButton.classList.add("is-opening");
   openButton.setAttribute("aria-pressed", "true");
-  window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToNextSection));
+  window.setTimeout(() => {
+    unlockInvitation();
+    window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToNextSection));
+  }, reduceMotion.matches ? 80 : 850);
 }, { once: true });
 
 
-// Las imágenes tienen src y dimensiones desde el HTML. Recuperar fallos de red sin
-// dejar el texto de una sección sobre un fondo vacío.
+// Las imÃ¡genes tienen src y dimensiones desde el HTML. Recuperar fallos de red sin
+// dejar el texto de una secciÃ³n sobre un fondo vacÃ­o.
 function recoverIllustration(image) {
   if (!(image instanceof HTMLImageElement) || image.dataset.recovery === 'done') return;
   const fallback = image.dataset.fallback;
