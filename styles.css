@@ -1153,3 +1153,18 @@ img[style*="--image-preview"] {
 }
 .share-moments .share-moments-content p:first-of-type::before,
 .share-moments .share-moments-content p:first-of-type::after { color: #ffd1e5; }
+
+/* Improve readability over the photograph in Comparte tus momentos. */
+.share-moments { overflow: hidden; }
+.share-moments > .extra-artwork-image {
+  filter: blur(1px);
+  transform: scale(1.008);
+}
+.share-moments .share-moments-content h2 {
+  -webkit-text-stroke: 1.8px #17152e;
+  text-shadow: 0 1px 2px #17152e, 0 3px 6px #17152e, 0 0 9px #17152e;
+}
+.share-moments .share-moments-content p {
+  -webkit-text-stroke: 1.4px #17152e;
+  text-shadow: 0 1px 2px #17152e, 0 3px 6px #17152e, 0 0 8px #17152e;
+}
