@@ -1020,3 +1020,45 @@ body.is-locked main > :not(#hero) { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .art-glints { display: none; }
 }
+
+/* Luces suaves en el fondo de Comparte tus momentos. */
+.moments-background-glints {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.moments-glint {
+  --light: #c6e6ff;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  opacity: 0;
+  background: radial-gradient(circle, #fff 0 10%, var(--light) 24%, transparent 70%);
+  filter: drop-shadow(0 0 5px var(--light));
+  transform: translate(-50%, -50%) scale(.55);
+  animation: moments-background-twinkle 4.8s ease-in-out var(--delay) infinite;
+}
+.moments-glint--warm { --light: #ffd8a0; }
+.moments-glint--pink { --light: #ffc9e3; }
+.moments-glint::before, .moments-glint::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(transparent, #fff, transparent);
+  transform: translate(-50%, -50%);
+}
+.moments-glint::before { width: 1px; height: 170%; }
+.moments-glint::after { width: 170%; height: 1px; }
+@keyframes moments-background-twinkle {
+  0%, 100% { opacity: .08; transform: translate(-50%, -50%) scale(.55); }
+  40% { opacity: .65; transform: translate(-50%, -50%) scale(1); }
+  65% { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moments-background-glints { display: none; }
+}
