@@ -6,6 +6,7 @@
   const title = ticket.querySelector('.guest-confirmation-title');
   const description = ticket.querySelector('.guest-confirmation > p');
   const status = document.getElementById('guest-rsvp-status');
+  const deadline = document.getElementById('guest-confirmation-deadline');
   const identity = [...ticket.querySelectorAll('.guest-ticket-kicker,.guest-ticket-intro,.guest-name,.guest-pass-count,.guest-ticket-note')];
   const name = document.getElementById('guest-name');
   const passes = document.getElementById('guest-passes');
@@ -109,6 +110,7 @@
     identity.forEach((element) => { element.hidden = true; });
   }
   function unavailable(message = 'Este enlace de invitación no está disponible.') {
+    if (deadline) deadline.hidden = true;
     reserveSection = false;
     section.classList.remove('is-responded');
     section.style.removeProperty('height');
@@ -121,6 +123,7 @@
     status.textContent = '';
   }
   function responded() {
+    if (deadline) deadline.hidden = true;
     reserveSection = true;
     preserveSectionHeight();
     pending = null;
@@ -180,6 +183,7 @@
       identity.forEach((element) => { element.hidden = false; });
       title.hidden = true; title.textContent = originalTitle;
       description.textContent = originalDescription;
+      if (deadline) deadline.hidden = false;
       button.hidden = false;
       button.disabled = false;
       status.textContent = '';

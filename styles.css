@@ -924,3 +924,16 @@ body.is-locked main > :not(#hero) { display: none !important; }
   overflow-wrap: break-word;
   text-wrap: balance;
 }
+
+/* Nota y fecha límite del pase de Viviana. */
+.guest-pass-inner .guest-ticket-note {
+  font-size: clamp(15px, 4.2cqw, 21px);
+  line-height: 1.2;
+}
+.guest-pass-inner .guest-confirmation > .guest-confirmation-deadline {
+  margin: .2rem auto .45rem;
+  color: #783858;
+  font-weight: 600;
+  font-size: clamp(15px, 4.2cqw, 21px);
+  line-height: 1.2;
+}
