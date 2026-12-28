@@ -937,3 +937,18 @@ body.is-locked main > :not(#hero) { display: none !important; }
   font-size: clamp(15px, 4.2cqw, 21px);
   line-height: 1.2;
 }
+
+/* Encuadre amplio de la fotografía de la dedicatoria. */
+.family-artwork {
+  aspect-ratio: 1200 / 1760;
+}
+.family-artwork > img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.family-artwork .family-message {
+  top: 7%;
+}
