@@ -8,6 +8,9 @@
   </script>
   <link rel="icon" href="assets/optimized/favicon-corona-viviana.ico?v=1" sizes="any">
   <link rel="icon" href="assets/optimized/favicon-corona-viviana.png?v=1" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://maps.google.com">
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://maps.gstatic.com">
   <link rel="preload" as="image" href="assets/optimized/portada-movil.webp" fetchpriority="high">
   <style>
     html, body { margin: 0; background: #08131f; }
@@ -118,7 +121,7 @@
             <div class="maps-location-details" id="maps-location-details" hidden>
               <h3 id="maps-place-name"></h3>
             </div>
-            <iframe class="maps-embed" src="https://maps.google.com/maps?cid=14857064277372560764&amp;output=embed" title="Mapa de la ubicación seleccionada" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe class="maps-embed" src="https://maps.google.com/maps?cid=14857064277372560764&amp;output=embed" title="Mapa de la ubicación seleccionada" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
             <div class="maps-loading" role="status">El mapa está cargando. Puedes abrirlo con el botón de abajo.</div>
           </div>
           <button class="map-control open-maps-control" id="open-maps" type="button" aria-label="Abrir en Maps" disabled>
