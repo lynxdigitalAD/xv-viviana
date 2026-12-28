@@ -910,3 +910,17 @@ body.is-locked main > :not(#hero) { display: none !important; }
   paint-order: stroke fill;
   text-shadow: 0 2px 3px #080B19, 0 0 5px #080B19, 0 0 9px #080B19, 0 0 15px rgba(8,11,25,.95);
 }
+
+/* Nombres del pase: tipografía de lectura para nombres familiares largos. */
+.guest-pass-inner .guest-name {
+  max-width: 100%;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(22px, 6.1cqw, 34px);
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: #783858;
+  text-shadow: 0 1px 1px #fff;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
