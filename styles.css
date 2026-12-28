@@ -937,27 +937,3 @@ body.is-locked main > :not(#hero) { display: none !important; }
   font-size: clamp(15px, 4.2cqw, 21px);
   line-height: 1.2;
 }
-
-/* Mostrar la fotografía de la dedicatoria completa, en su proporción original. */
-.family-artwork {
-  aspect-ratio: 1200 / 1760;
-}
-.family-artwork > img {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-.section-transition--cover .section-divider {
-  top: 0;
-  transform: translateY(-100%);
-}
-.family-artwork .family-message {
-  top: 6%;
-}
-.family-artwork .family-dedication {
-  width: 42%;
-  margin-left: 58%;
-  margin-bottom: 48cqw;
-}
