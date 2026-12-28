@@ -962,3 +962,6 @@ body.is-locked main > :not(#hero) { display: none !important; }
 }
 
 .family-artwork .family-message { top: 16%; }
+
+.family-artwork .family-dedication { margin-bottom: 37cqw; }
+.family-artwork .family-names-frame { width: 85%; margin-inline: auto; }
