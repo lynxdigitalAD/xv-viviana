@@ -115,7 +115,7 @@
     pending = null;
     dialog.close();
     clearIdentity();
-    title.textContent = 'Invitación';
+    title.hidden = false; title.textContent = 'Invitación';
     description.textContent = message;
     button.hidden = true;
     status.textContent = '';
@@ -132,7 +132,7 @@
     dialog.close();
     clearIdentity();
     section.classList.add('is-responded');
-    title.textContent = '✓ RESPUESTA REGISTRADA';
+    title.hidden = false; title.textContent = '✓ RESPUESTA REGISTRADA';
     description.textContent = 'La respuesta correspondiente a esta invitación ya fue recibida.';
     button.hidden = true;
     status.textContent = '';
@@ -178,7 +178,7 @@
       passes.textContent = String(pending.passesAssigned);
       label.textContent = pending.passesAssigned === 1 ? 'PASE' : 'PASES';
       identity.forEach((element) => { element.hidden = false; });
-      title.textContent = originalTitle;
+      title.hidden = true; title.textContent = originalTitle;
       description.textContent = originalDescription;
       button.hidden = false;
       button.disabled = false;
