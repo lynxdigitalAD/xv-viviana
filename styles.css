@@ -1125,3 +1125,14 @@ img[style*="--image-preview"] {
   object-fit: cover;
   object-position: center;
 }
+
+/* Place the reception heading above the map card. */
+.maps-section .maps-card > .maps-reception-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1.5cqw);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #49345e;
+  text-shadow: 0 1px 2px #f9efff, 0 0 5px #f9efff;
+}
