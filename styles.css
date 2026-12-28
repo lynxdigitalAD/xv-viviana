@@ -1111,3 +1111,10 @@ img[style*="--image-preview"] {
 @media (max-width: 640px) {
   .gallery-frame-ornament { filter: none; }
 }
+
+/* Larger gallery arrows on mobile, centered on their original positions. */
+@media (max-width: 640px) {
+  .gallery-nav { width: clamp(48px, 16%, 68px); min-width: 48px; min-height: 48px; }
+  .gallery-prev { left: 31.5%; transform: translate(-50%, -50%); }
+  .gallery-next { right: 31.5%; transform: translate(50%, -50%); }
+}
