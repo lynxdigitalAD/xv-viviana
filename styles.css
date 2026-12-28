@@ -960,3 +960,5 @@ body.is-locked main > :not(#hero) { display: none !important; }
   height: auto;
   max-width: none;
 }
+
+.family-artwork .family-message { top: 19%; }
