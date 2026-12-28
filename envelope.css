@@ -192,3 +192,61 @@ body.is-revealing-cover main { visibility: hidden; }
     mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   }
 }
+
+/* Light on the basketball when the envelope is opened. */
+.envelope-screen .envelope-seal-light {
+  position: absolute;
+  z-index: 6;
+  width: 33.5%;
+  aspect-ratio: 1;
+  top: 69%;
+  left: 50%;
+  transform: translate(-50%, -54.8%);
+  opacity: 0;
+  pointer-events: none;
+}
+.envelope-screen .seal-light-core {
+  position: absolute;
+  left: 27.5%;
+  top: 32%;
+  width: 44.5%;
+  height: 44.5%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.envelope-screen .seal-light-core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 32% 25%, rgba(255,255,232,.95), rgba(255,222,146,.52) 22%, transparent 58%);
+  mix-blend-mode: screen;
+}
+.envelope-screen .seal-light-core::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,246,205,.12) 39%, rgba(255,255,235,.8) 48%, rgba(255,218,140,.2) 56%, transparent 64%);
+  transform: translateX(-100%);
+  mix-blend-mode: screen;
+}
+.envelope-screen .envelope-trigger.is-opening .envelope-seal-light {
+  animation: seal-glimmer .6s ease both;
+}
+.envelope-screen .envelope-trigger.is-opening .seal-light-core::before {
+  animation: ball-light-flash .6s ease-out both;
+}
+.envelope-screen .envelope-trigger.is-opening .seal-light-core::after {
+  animation: ball-light-sweep .6s ease-out both;
+}
+@keyframes ball-light-flash {
+  0% { opacity: 0; }
+  32% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ball-light-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope-screen .envelope-seal-light { display: none; }
+}
