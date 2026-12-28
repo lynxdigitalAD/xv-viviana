@@ -21,10 +21,16 @@ openButton.addEventListener("click", () => {
   window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToNextSection));
 }, { once: true });
 
-// Cargar las ilustraciones cercanas después de que exista el documento.
+// Cargar las ilustraciones por proximidad a la sección visible.
 document.addEventListener("DOMContentLoaded", () => {
   function loadImage(image) {
     if (!image.dataset.src) return;
+    if (image.dataset.srcset) {
+      image.sizes = image.dataset.sizes || "100vw";
+      image.srcset = image.dataset.srcset;
+      delete image.dataset.srcset;
+      delete image.dataset.sizes;
+    }
     image.src = image.dataset.src;
     delete image.dataset.src;
   }
@@ -34,6 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (image instanceof HTMLImageElement && image.dataset.fallback) {
       const fallback = image.dataset.fallback;
       delete image.dataset.fallback;
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
       image.src = fallback;
     }
   }, true);
@@ -42,35 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const firstImages = [...document.querySelectorAll(
     "#family img[data-src], .section-transition--cover img[data-src]"
   )];
-  let warming = false;
-
-  // Priorizar la primera sección y preparar el resto sin saturar la conexión.
-  function warmRemaining() {
-    if (warming) return;
-    warming = true;
-    const queue = images.filter((image) => image.dataset.src);
-    let active = 0;
-    function next() {
-      while (active < 3 && queue.length) {
-        const image = queue.shift();
-        if (!image.dataset.src) continue;
-        active += 1;
-        const done = () => {
-          image.removeEventListener("load", done);
-          image.removeEventListener("error", done);
-          active -= 1;
-          next();
-        };
-        image.addEventListener("load", done, { once: true });
-        image.addEventListener("error", done, { once: true });
-        image.fetchPriority = "low";
-        loadImage(image);
-        if (image.complete) done();
-      }
-    }
-    next();
-  }
-
   const cover = document.querySelector(".hero-image");
   const prepareFirst = () => firstImages.forEach(loadImage);
   if (cover?.complete) prepareFirst();
@@ -83,15 +62,11 @@ document.addEventListener("DOMContentLoaded", () => {
         loadImage(target);
         observer.unobserve(target);
       });
-    }, { rootMargin: "1600px 0px" });
+    }, { rootMargin: "700px 0px" });
     images.forEach((image) => observer.observe(image));
   } else {
     images.forEach(loadImage);
   }
 
-  openButton.addEventListener("click", () => {
-    prepareFirst();
-    if ("requestIdleCallback" in window) window.requestIdleCallback(warmRemaining, { timeout: 700 });
-    else window.setTimeout(warmRemaining, 100);
-  }, { once: true });
+  openButton.addEventListener("click", prepareFirst, { once: true });
 });

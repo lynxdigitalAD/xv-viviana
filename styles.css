@@ -192,7 +192,7 @@ body.is-locked main > :not(#hero) { display: none !important; }
 }
 
 /* Pase personalizado y confirmación, integrados en una sola sección victoriana. */
-.invitation-guest-section { left: 50%; width: min(100vw, 56.28svh); max-width: none; aspect-ratio: auto; margin: 0; padding: clamp(2.2rem, 6vw, 4rem) 1rem; transform: translateX(-50%); background-color: #07111e; background-image: linear-gradient(180deg, rgba(5, 10, 17, .2), rgba(5, 10, 17, .3)), url("assets/sections/pases-confirmacion-fondo.png"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.invitation-guest-section { left: 50%; width: min(100vw, 56.28svh); max-width: none; aspect-ratio: auto; margin: 0; padding: clamp(2.2rem, 6vw, 4rem) 1rem; transform: translateX(-50%); background-color: #07111e; background-image: linear-gradient(180deg, rgba(5, 10, 17, .2), rgba(5, 10, 17, .3)), url("assets/optimized/pases-confirmacion-fondo.webp"); background-position: center; background-size: cover; background-repeat: no-repeat; }
 .invitation-guest-section::before { display: none; }
 .invitation-guest-section::after { top: 22%; width: min(50rem, 95vw); height: 34rem; background: radial-gradient(ellipse, rgba(116, 50, 55, .1), transparent 68%); }
 .guest-pass-inner { position: relative; z-index: 1; display: grid; justify-items: center; width: min(100%, 760px); margin-inline: auto; }
@@ -252,7 +252,7 @@ body.is-locked main > :not(#hero) { display: none !important; }
 /* Extiende la portada como ambiente lateral en pantallas anchas. */
 @media (min-width: 761px) {
   body { position: relative; isolation: isolate; }
-  body::before { position: fixed; inset: -18px; z-index: -1; content: ""; background: linear-gradient(rgba(4, 9, 17, .56), rgba(5, 11, 20, .62)), url("assets/ana/portada.jpeg") center 38% / cover no-repeat; filter: blur(11px) brightness(.58); pointer-events: none; }
+  body::before { position: fixed; inset: -18px; z-index: -1; content: ""; background: linear-gradient(rgba(4, 9, 17, .56), rgba(5, 11, 20, .62)), url("assets/optimized/fondo-pagina.webp") center 38% / cover no-repeat; filter: blur(11px) brightness(.58); pointer-events: none; }
   .hero, .family-art-section, .countdown-section { background: transparent; }
   .hero-artwork { box-shadow: 0 0 34px rgba(0, 0, 0, .52), 0 0 22px rgba(77, 125, 167, .12); }
 }
@@ -629,7 +629,7 @@ body.is-locked main > :not(#hero) { display: none !important; }
   display: grid;
   align-items: center;
   padding: clamp(24px, 5vw, 42px) 12px;
-  background: #e3d5ed url("assets/ana/fondo-pase-cancha.png") center / cover no-repeat;
+  background: #e3d5ed url("assets/optimized/fondo-pase-cancha.webp") center / cover no-repeat;
 }
 /* En escritorio, conservar la proporción del pase del móvil */
 @media (min-width: 641px) {

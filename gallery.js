@@ -23,5 +23,15 @@
   }
   document.getElementById("gallery-previous").addEventListener("click", () => showPhoto(-1));
   document.getElementById("gallery-next").addEventListener("click", () => showPhoto(1));
-  showPhoto(0);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        showPhoto(0);
+        observer.disconnect();
+      }
+    }, { rootMargin: "600px 0px" });
+    observer.observe(gallery);
+  } else {
+    showPhoto(0);
+  }
 })();
