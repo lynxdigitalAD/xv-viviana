@@ -147,7 +147,7 @@
     }, 12000);
     try {
       // An iframe fires load even for many network failures. Check reachability first.
-      await fetch(url, { method: "HEAD", mode: "no-cors", credentials: "omit", cache: "no-store", signal: mapController.signal });
+      await fetch(url, { method: "GET", mode: "no-cors", credentials: "omit", cache: "default", signal: mapController.signal });
       if (generation !== mapGeneration || !navigator.onLine) return;
       mapAwaitingFrame = true;
       mapsEmbed.src = url;
