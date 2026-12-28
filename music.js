@@ -40,7 +40,16 @@
     attemptPlayback();
   });
 
+  let tapAnimation;
   musicButton.addEventListener("click", () => {
+    if (window.matchMedia('(max-width: 640px)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tapAnimation?.cancel();
+      tapAnimation = musicButton.animate(
+        [{ scale: '1' }, { scale: '1.14', offset: .4 }, { scale: '1' }],
+        { duration: 230, easing: 'ease-out' }
+      );
+    }
     if (document.body.classList.contains("is-locked")) return;
 
     if (audio.paused || audio.ended) {

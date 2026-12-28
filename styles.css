@@ -973,3 +973,48 @@ body.is-locked main > :not(#hero) { display: none !important; }
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 400;
 }
+
+/* Destellos sobre las ilustraciones de los títulos. */
+.art-glints {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  --glint-core: #fff;
+  --glint-color: #b9e6ff;
+}
+.art-glints--countdown { --glint-core: #fff8e2; --glint-color: #ffab43; }
+.art-glints--itinerary { --glint-core: #fff0e9; --glint-color: #ff8faa; }
+.art-glints--dress { --glint-core: #fff9ee; --glint-color: #dfc0ff; }
+.art-glint {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(7px, 2.1vw, 15px);
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.25);
+  background: radial-gradient(circle, var(--glint-core) 0 12%, var(--glint-color) 24%, transparent 68%);
+  animation: illustrated-glint var(--duration) ease-in-out var(--delay) infinite;
+}
+.art-glint::before, .art-glint::after {
+  position: absolute;
+  content: "";
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(transparent, var(--glint-core), transparent);
+  filter: drop-shadow(0 0 3px var(--glint-color));
+  transform: translate(-50%, -50%);
+}
+.art-glint::before { width: 2px; height: 185%; }
+.art-glint::after { width: 185%; height: 2px; }
+.art-glints--itinerary .art-glint::before { width: 3px; height: 130%; }
+.art-glints--dress .art-glint { width: clamp(6px, 1.7vw, 12px); }
+@keyframes illustrated-glint {
+  0%, 55%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
+  66% { opacity: .75; }
+  73% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  86% { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-glints { display: none; }
+}
