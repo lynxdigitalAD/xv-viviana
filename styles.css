@@ -1118,3 +1118,10 @@ img[style*="--image-preview"] {
   .gallery-prev { left: 31.5%; transform: translate(-50%, -50%); }
   .gallery-next { right: 31.5%; transform: translate(50%, -50%); }
 }
+
+/* Keep the moments section layout while showing the new photograph. */
+.share-moments > .extra-artwork-image {
+  aspect-ratio: 1159 / 1358;
+  object-fit: cover;
+  object-position: center;
+}
