@@ -6,7 +6,8 @@
   <script>
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   </script>
-  <link rel="icon" href="assets/optimized/balon-musica.webp" type="image/webp">
+  <link rel="icon" href="assets/optimized/favicon-corona-viviana.ico?v=1" sizes="any">
+  <link rel="icon" href="assets/optimized/favicon-corona-viviana.png?v=1" type="image/png" sizes="64x64">
   <link rel="preload" as="image" href="assets/optimized/portada-movil.webp" fetchpriority="high">
   <style>
     html, body { margin: 0; background: #08131f; }
@@ -27,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="codex/theme_reference.css">
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="styles.css?v=nombre-pase-15">
+  <link rel="stylesheet" href="styles.css?v=momentos-igual-66">
   <link rel="stylesheet" href="rsvp.css?v=20261129-response-center">
 </head>
 <body class="is-locked">
@@ -45,7 +46,7 @@
 
     <section class="wonderland-section family-art-section" id="family" aria-labelledby="family-name">
       <div class="family-artwork">
-        <img  alt="Viviana sentada bajo un kiosco con su vestido y un balón de básquetbol." data-src="assets/ana/codigo-vestimenta.jpeg" decoding="async" width="1060" height="1600">
+        <img alt="Viviana en el jardín con su vestido y un balón de básquetbol." data-src="assets/optimized/dedicatoria-viviana-nueva.webp" data-fallback="assets/ana/dedicatoria-viviana-nueva.png" decoding="async" width="1200" height="1600">
         <div class="family-dedication">
           <h2 id="family-name" class="sr-only">Dedicatoria de Viviana</h2>
           <p class="family-message">Mi vida siempre ha estado llena de consejos, amor y apoyo por parte de mis padres, compartir este día tan especial junto a las personas que amas me hace mucha ilusión, por ello quiero que seas parte de este día tan especial y me ayudes a seguir escribiendo mi historia.</p>
@@ -60,13 +61,31 @@
 
     <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
 
+    <section class="viviana-gallery illustrated-extra" id="photo-gallery" aria-labelledby="gallery-heading">
+      <div class="gallery-artwork">
+        <h2 id="gallery-heading" class="sr-only">Galería de fotos</h2>
+        <img class="extra-artwork-image" data-src="assets/optimized/galeria-fondo-viviana.webp" alt="" width="994" height="1582" decoding="async">
+        <div class="gallery-viewer">
+          <button type="button" class="gallery-nav gallery-prev" id="gallery-previous" aria-label="Foto anterior"><img data-src="assets/optimized/galeria-balon-izquierda.webp" alt="" width="192" height="192"></button>
+          <div class="gallery-frame">
+            <div class="gallery-frame-photo"><img id="gallery-current-photo" alt="" decoding="async"></div>
+            <img class="gallery-frame-ornament" data-src="assets/optimized/galeria-marco-rosas.webp" alt="" width="980" height="1493" decoding="async">
+          </div>
+          <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Foto siguiente"><img data-src="assets/optimized/galeria-balon-derecha.webp" alt="" width="192" height="192"></button>
+          <p class="sr-only" id="gallery-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
     <section class="wonderland-section countdown-section" id="countdown" aria-labelledby="countdown-title">
       <div class="section-inner countdown-inner">
         <h2 class="sr-only" id="countdown-title">Faltan</h2>
         <div class="countdown-artwork">
           <img class="countdown-artwork-image"  alt="Cancha de básquetbol al atardecer" data-src="assets/optimized/cuenta-regresiva-nueva.webp" decoding="async" data-fallback="assets/ana/cuenta-regresiva-nueva.png" width="864" height="1152">
           <img class="countdown-title-image"  alt="La cuenta regresiva para mis XV años" data-src="assets/optimized/titulo-cuenta-regresiva.webp" decoding="async" data-fallback="assets/ana/titulo-cuenta-regresiva.png" width="1200" height="613">
-          <div class="countdown-overlay" role="timer" aria-live="off" aria-label="Cuenta regresiva para el 1 de mayo de 2027">
+          <div class="countdown-overlay" role="timer" aria-live="off" aria-label="Cuenta regresiva para el 13 de febrero de 2027 a las 6:30 p. m.">
             <div class="countdown-watch watch-days">
               <img  alt="" data-src="assets/optimized/reloj-viviana.webp" decoding="async" data-fallback="assets/ana/reloj-viviana.png" width="924" height="1201">
               <div class="watch-content"><span id="days" class="watch-number" data-clock="days">—</span><span class="watch-label" data-clock-label>Días</span></div>
@@ -122,7 +141,7 @@
       <img class="dress-code-background"  alt="Viviana de pie en el jardín con su vestido." data-src="assets/ana/itinerario.jpeg" decoding="async" width="1045" height="1552">
       <img class="dress-code-title"  alt="Código de vestimenta" data-src="assets/optimized/titulo-codigo-vestimenta.webp" decoding="async" data-fallback="assets/ana/titulo-codigo-vestimenta.png" width="1200" height="740">
       <img class="dress-code-symbols"  alt="Evitar los tonos rosa y azul." data-src="assets/optimized/vestimenta-monos-tachados.webp" decoding="async" data-fallback="assets/ana/vestimenta-monos-tachados.png" width="1200" height="1000">
-      <p class="dress-code-message">Para que nuestra festejada brille aún más en su gran día, les pedimos amablemente evitar vestir en tonos <span class="dress-code-pink">rosa</span> y <span class="dress-code-blue">azul</span>, ya que estos colores están reservados exclusivamente para ella.</p>
+      <p class="dress-code-message">Para que nuestra festejada brille aún más en su gran día, les pedimos amablemente evitar vestir en tonos <span class="dress-code-pink">rosa</span> y <span class="dress-code-blue">azul</span>.</p>
     </section>
     <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
 
@@ -132,7 +151,22 @@
       <img class="gift-section-image"  alt="Viviana de pie en el jardín con un balón de básquetbol." data-src="assets/ana/mesa-regalos.jpeg" decoding="async" width="1094" height="1600">
       <img class="gift-table-decoration"  alt="Mesa de regalos con flores. Tu presencia es el regalo más importante. Si deseas tener un detalle conmigo, será recibido con mucho cariño." data-src="assets/optimized/mesa-regalos-decoracion.webp" decoding="async" data-fallback="assets/ana/mesa-regalos-decoracion.png" width="773" height="2033">
     </section>
-  
+
+    <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
+
+    <section class="share-moments illustrated-extra" id="share-moments" aria-label="Comparte tus momentos">
+      <img class="extra-artwork-image" data-src="assets/optimized/momentos-en-vivo-nuevo.webp" alt="" width="1159" height="1358" decoding="async">
+      <div class="share-moments-content">
+        <h2>📸 Comparte tus momentos 🏀</h2>
+        <p><strong>¡Los mejores recuerdos se crean juntos!</strong></p>
+        <p>Ayúdame a guardar cada sonrisa, cada abrazo y cada momento especial de mis XV años. ✨</p>
+        <p>Sube las fotos y videos que captures durante la celebración y hagamos que cada instante quede guardado para siempre. 🩵</p>
+        <a class="share-moments-link" href="recuerdos-viviana.html" aria-label="Subir fotos y videos">
+          <img src="assets/optimized/boton-subir-fotos-videos.webp" alt="Subir fotos y videos" width="1100" height="367">
+        </a>
+      </div>
+    </section>
+
     <div class="section-transition" aria-hidden="true"><img class="section-divider"  alt="" data-src="assets/optimized/separador-filigrana.webp" decoding="async" data-fallback="assets/ana/separador-filigrana.png" width="900" height="300"></div>
 
     <section class="wonderland-section invitation-guest-section" id="guest-pass" aria-labelledby="guest-pass-title">
@@ -161,10 +195,11 @@
       </div>
     </section>
   </main>
-  <script src="config.js?v=pase-viviana-1"></script>
+  <script src="config.js?v=fecha-20270213"></script>
   <script src="hero.js?v=carga-3"></script>
   <script src="app.js?v=webkit-2"></script>
   <script src="rsvp.js?v=20261129-response-center"></script>
+  <script src="gallery.js?v=galeria-9" defer></script>
   
   
   

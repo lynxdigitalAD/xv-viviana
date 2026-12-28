@@ -3,7 +3,7 @@ window.INVITATION_CONFIG = {
     fullName: "Viviana",
     displayName: "Viviana",
     surname: "",
-    dateTime: "2027-05-01T18:00:00",
+    dateTime: "2027-02-13T18:30:00",
     timeZone: "America/Mexico_City",
     parents: ["Carlos Greivin", "Ana María"],
     godparents: []
