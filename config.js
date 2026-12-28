@@ -20,7 +20,7 @@ window.INVITATION_CONFIG = {
   reception: {
     name: "Salón Martell",
     address: "Rancho la Palma, 43763 Santiago Tulantepec, Hidalgo, México",
-    embedUrl: "https://maps.google.com/maps?cid=14857064277372560764&output=embed",
+    embedUrl: "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s14857064277372560764",
     time: "7:30 p. m.",
     mapsUrl: "https://maps.app.goo.gl/KfiJUmppcEn4KrX27?g_st=iw"
   },

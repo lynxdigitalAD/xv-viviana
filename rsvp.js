@@ -49,7 +49,7 @@
     const width = section.getBoundingClientRect().width;
     if (!width) return;
     const reference = sectionReference.cloneNode(true);
-    reference.style.cssText = `position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:${width}px;max-width:none;height:auto;min-height:0;aspect-ratio:auto;transform:none`;
+    reference.style.cssText = `position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:${width}px;max-width:none;height:auto;min-height:0;transform:none`;
     document.body.append(reference);
     let height = reference.getBoundingClientRect().height;
     reference.remove();
@@ -61,7 +61,8 @@
     } else if (pendingSectionSize?.viewport === viewport) {
       height = Math.max(height, pendingSectionSize.height);
     }
-    section.style.height = `${height}px`;
+    section.style.removeProperty('height');
+    section.style.minHeight = `${height}px`;
   }
   document.getElementById('open-invitation')?.addEventListener('click', preserveSectionHeight);
   window.addEventListener('resize', () => {
@@ -114,6 +115,7 @@
     reserveSection = false;
     section.classList.remove('is-responded');
     section.style.removeProperty('height');
+    section.style.removeProperty('min-height');
     pending = null;
     dialog.close();
     clearIdentity();

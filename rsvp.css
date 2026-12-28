@@ -17,3 +17,9 @@ dialog.guest-rsvp-modal { position: fixed; inset: 0; margin: auto; width: min(92
 .guest-rsvp-form > .guest-whatsapp-button { width: 100%; }
 
 .invitation-guest-section.is-responded { display: grid; align-items: center; }
+
+/* Keep the complete pass artwork in the registered state at every viewport width. */
+.invitation-guest-section.is-responded .guest-pass-inner .guest-ticket {
+  aspect-ratio: 1 / 1.42;
+  align-content: center;
+}

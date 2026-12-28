@@ -1099,3 +1099,10 @@ img[style*="--image-preview"] {
 }
 .family-artwork.has-section-preview { background-position: 50% 42% !important; }
 .image-unavailable { opacity: 0; }
+
+/* Keep the artwork in place while offscreen glints rest. */
+.is-visual-offscreen .art-glint,
+.is-visual-offscreen .moments-glint,
+.is-visual-offscreen .title-sparkle {
+  animation-play-state: paused;
+}

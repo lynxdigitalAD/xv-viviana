@@ -1,0 +1,162 @@
+ .envelope-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(24px, env(safe-area-inset-top)) 28px max(24px, env(safe-area-inset-bottom));
+  background: #e4e2ef url("assets/optimized/fondo-apertura-viviana.png") center / cover no-repeat;
+  transition: opacity .28s ease;
+}
+.envelope-screen.is-leaving { opacity: 0; pointer-events: none; }
+.envelope-screen .envelope-trigger {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  width: min(100%, 390px);
+  max-width: 390px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope-screen .envelope-trigger:focus-visible { outline: 2px solid #e0efff; outline-offset: 5px; border-radius: 8px; }
+.envelope-screen .envelope-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1800 / 1036;
+  perspective: 900px;
+  isolation: isolate;
+}
+.envelope-screen .envelope-letter-window {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(-250% 0 2% 0);
+}
+.envelope-screen .envelope-letter {
+  position: absolute;
+  z-index: 1;
+  inset: 6% 10% 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #d3b98b;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #fff6e3, #e5c998);
+  color: #684b32;
+  font: italic 600 clamp(1.5rem, 6vw, 2.5rem)/1.1 Georgia, serif;
+  transition: transform .8s cubic-bezier(.2,.75,.25,1);
+}
+.envelope-screen .envelope-letter small { font: 600 .34em/1.3 Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+.envelope-screen .envelope-front, .envelope-screen .envelope-flap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.envelope-screen .envelope-front { z-index: 3; }
+.envelope-screen .envelope-flap {
+  z-index: 4;
+  height: 100%;
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+  transition: none;
+}
+.envelope-screen .envelope-trigger.is-opening .envelope-front {
+  clip-path: polygon(0 0, .67% 4.54%, 2.05% 9.55%, 49.94% 69.11%, 98.11% 9.55%, 99.11% 5.69%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope-screen .envelope-seal {
+  position: absolute;
+  z-index: 5;
+  width: 33.5%;
+  height: auto;
+  top: 69%;
+  left: 50%;
+  transform: translate(-50%, -54.8%);
+  transition: opacity .25s ease, transform .4s ease;
+}
+.envelope-screen .envelope-instruction {
+  color: #fff5fb;
+  font: italic 600 clamp(1rem, 4vw, 1.25rem)/1.3 Georgia, serif;
+  text-shadow: 0 1px 3px #15264b, 0 0 8px #15264b;
+}
+
+.envelope-screen .envelope-trigger.is-opening .envelope-flap {
+  animation: open-envelope-flap .72s ease-in-out both;
+}
+@keyframes open-envelope-flap {
+  0% { transform: rotateX(0); }
+  100% { transform: rotateX(-180deg); }
+}
+.envelope-screen .envelope-trigger.is-opening .envelope-letter {
+  animation: emerge-envelope-letter 1.25s cubic-bezier(.2,.65,.25,1) .8s both;
+}
+@keyframes emerge-envelope-letter {
+  0% { opacity: 1; transform: translateY(75%); }
+  100% { opacity: 1; transform: translateY(-45%); }
+}
+.envelope-screen .envelope-trigger.is-opening .envelope-seal,
+.envelope-screen .envelope-trigger.is-opening .envelope-instruction { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .envelope-screen .envelope-trigger * { transition: none !important; animation: none !important; }
+  .envelope-screen .envelope-trigger.is-opening .envelope-flap { opacity: 0; }
+  .envelope-screen .envelope-trigger.is-opening .envelope-letter { animation: none; opacity: 0; }
+}
+
+body.is-locked .music-toggle { display: none; }
+
+.envelope-screen .envelope-trigger.is-opening .envelope-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(145deg, #cfaa72, #edd3a0 55%, #b98c50);
+  pointer-events: none;
+}
+
+body.is-revealing-cover .music-toggle { visibility: hidden; }
+
+.envelope-screen.is-leaving {
+  transition: opacity .8s cubic-bezier(.3,0,.3,1) .12s;
+}
+body.is-revealing-cover main { visibility: hidden; }
+.envelope-screen .envelope-trigger.is-opening .envelope-seal {
+  animation: seal-glimmer .6s ease both;
+}
+@keyframes seal-glimmer {
+  0% { opacity: 1; transform: translate(-50%, -54.8%) scale(1); }
+  35% { opacity: 1; transform: translate(-50%, -54.8%) scale(1.04); }
+  100% { opacity: 0; transform: translate(-50%, -54.8%) scale(.98); }
+}
+.envelope-screen .envelope-trigger.is-opening .envelope-flap {
+  animation: open-envelope-flap .95s cubic-bezier(.35,0,.25,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-screen .envelope-trigger.is-opening .envelope-seal,
+  .envelope-screen .envelope-trigger.is-opening .envelope-flap { animation: none; }
+}
+
+.envelope-screen .envelope-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 8px 20px rgba(9, 19, 46, .48);
+  pointer-events: none;
+}
+.envelope-screen .envelope-flap,
+.envelope-screen .envelope-letter,
+.envelope-screen .envelope-seal {
+  will-change: transform, opacity;
+}

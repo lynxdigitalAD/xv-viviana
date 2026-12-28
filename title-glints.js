@@ -40,3 +40,14 @@
     position();
   }
 })();
+
+/* Suspend decorative animations outside the visible area. */
+if ("IntersectionObserver" in window) {
+  const sections = document.querySelectorAll("main section");
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("is-visual-offscreen", !entry.isIntersecting);
+    }
+  }, { rootMargin: "250px 0px" });
+  sections.forEach(section => visibility.observe(section));
+}

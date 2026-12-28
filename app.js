@@ -115,7 +115,46 @@
   const mapsPlaceName = document.getElementById("maps-place-name");
   const mapsPlaceAddress = document.getElementById("maps-place-address");
   const mapsPlaceTime = document.getElementById("maps-place-time");
-  const defaultMapsEmbedUrl = mapsEmbed?.getAttribute("src") || "";
+  const defaultMapsEmbedUrl = mapsEmbed?.dataset.src || "";
+  let mapRequested = false;
+  let mapTimeout;
+  let mapController;
+  let mapGeneration = 0;
+  let mapAwaitingFrame = false;
+  const mapLoading = document.querySelector(".maps-loading");
+  function mapUnavailable() {
+    mapGeneration++;
+    mapController?.abort();
+    clearTimeout(mapTimeout);
+    mapAwaitingFrame = false;
+    mapsEmbed?.classList.remove("is-loaded");
+    mapsEmbed?.removeAttribute("src");
+    if (mapLoading) mapLoading.textContent = "No se pudo cargar el mapa. Puedes abrirlo con el botón de abajo.";
+  }
+  async function loadMap(url) {
+    if (!mapsEmbed || !url || mapsEmbed.getAttribute("src") === url) return;
+    mapRequested = true;
+    mapController?.abort();
+    const generation = ++mapGeneration;
+    mapController = new AbortController();
+    mapAwaitingFrame = false;
+    mapsEmbed.classList.remove("is-loaded");
+    mapsEmbed.removeAttribute("src");
+    if (mapLoading) mapLoading.textContent = "El mapa está cargando. Puedes abrirlo con el botón de abajo.";
+    clearTimeout(mapTimeout);
+    mapTimeout = window.setTimeout(() => {
+      if (generation === mapGeneration) mapUnavailable();
+    }, 12000);
+    try {
+      // An iframe fires load even for many network failures. Check reachability first.
+      await fetch(url, { method: "HEAD", mode: "no-cors", credentials: "omit", cache: "no-store", signal: mapController.signal });
+      if (generation !== mapGeneration || !navigator.onLine) return;
+      mapAwaitingFrame = true;
+      mapsEmbed.src = url;
+    } catch {
+      if (generation === mapGeneration) mapUnavailable();
+    }
+  }
   let currentLocation = "reception";
 
   function setLocation(key) {
@@ -131,11 +170,10 @@
     const hasMapsUrl = /^https?:\/\//i.test(location.mapsUrl?.trim() || "");
     mapsButton.disabled = !hasMapsUrl;
     if (mapsEmbed) {
-      const url = location.embedUrl || defaultMapsEmbedUrl;
-      if (mapsEmbed.getAttribute("src") !== url) {
-        mapsEmbed.classList.remove("is-loaded");
-        mapsEmbed.src = url;
-      }
+      const url = location.embedUrl || (key === "reception" ? defaultMapsEmbedUrl :
+        "https://www.google.com/maps?q=" + encodeURIComponent(location.address || location.name || "") + "&output=embed");
+      mapsEmbed.dataset.src = url;
+      if (mapRequested) loadMap(url);
       mapsEmbed.title = `Mapa de ${location.name || "la ubicación"}`;
     }
     if (mapsLocationDetails) {
@@ -166,13 +204,26 @@
   setLocation(currentLocation);
 
   if (mapsEmbed) {
-    // El mensaje y el acceso a Maps permanecen disponibles si Google tarda o está bloqueado.
-    const markMapLoaded = () => mapsEmbed.classList.add("is-loaded");
-    mapsEmbed.addEventListener("load", markMapLoaded);
-    if (document.readyState === "complete") {
-      // El iframe puede haber terminado antes de que se registrara el evento.
-      mapsEmbed.classList.add("is-loaded");
-    }
+    mapsEmbed.addEventListener("load", () => {
+      if (!mapAwaitingFrame || !mapsEmbed.getAttribute("src")) return;
+      mapAwaitingFrame = false;
+      clearTimeout(mapTimeout);
+      if (navigator.onLine) mapsEmbed.classList.add("is-loaded");
+    });
+    function requestVisibleMap() { loadMap(mapsEmbed.dataset.src); }
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          requestVisibleMap();
+        }
+      }, { rootMargin: "1400px 0px" });
+      observer.observe(mapsEmbed);
+    } else requestVisibleMap();
+    window.addEventListener("offline", () => { if (mapRequested) mapUnavailable(); });
+    window.addEventListener("online", () => {
+      if (mapRequested && !mapsEmbed.classList.contains("is-loaded")) requestVisibleMap();
+    });
   }
 
   mapsButton.addEventListener("click", () => {
