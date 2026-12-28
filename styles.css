@@ -1106,3 +1106,8 @@ img[style*="--image-preview"] {
 .is-visual-offscreen .title-sparkle {
   animation-play-state: paused;
 }
+
+/* On small screens the stacked frame shadows form a dark halo. */
+@media (max-width: 640px) {
+  .gallery-frame-ornament { filter: none; }
+}
