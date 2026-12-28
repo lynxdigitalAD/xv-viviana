@@ -965,3 +965,11 @@ body.is-locked main > :not(#hero) { display: none !important; }
 
 .family-artwork .family-dedication { margin-bottom: 37cqw; }
 .family-artwork .family-names-frame { width: 85%; margin-inline: auto; }
+
+/* Cifras del pase y de la fecha límite. */
+.guest-pass-inner .guest-passes-number,
+.guest-pass-inner .guest-deadline-number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 400;
+}
