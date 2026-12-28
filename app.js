@@ -115,7 +115,7 @@
   const mapsPlaceName = document.getElementById("maps-place-name");
   const mapsPlaceAddress = document.getElementById("maps-place-address");
   const mapsPlaceTime = document.getElementById("maps-place-time");
-  const defaultMapsEmbedUrl = mapsEmbed?.dataset.src || "";
+  const defaultMapsEmbedUrl = mapsEmbed?.getAttribute("src") || "";
   let currentLocation = "reception";
 
   function setLocation(key) {
@@ -132,8 +132,10 @@
     mapsButton.disabled = !hasMapsUrl;
     if (mapsEmbed) {
       const url = location.embedUrl || defaultMapsEmbedUrl;
-      mapsEmbed.dataset.src = url;
-      if (mapsEmbed.hasAttribute("src") && mapsEmbed.getAttribute("src") !== url) mapsEmbed.src = url;
+      if (mapsEmbed.getAttribute("src") !== url) {
+        mapsEmbed.classList.remove("is-loaded");
+        mapsEmbed.src = url;
+      }
       mapsEmbed.title = `Mapa de ${location.name || "la ubicación"}`;
     }
     if (mapsLocationDetails) {
@@ -164,19 +166,12 @@
   setLocation(currentLocation);
 
   if (mapsEmbed) {
-    const loadMap = () => {
-      if (mapsEmbed.dataset.src && !mapsEmbed.hasAttribute("src")) mapsEmbed.src = mapsEmbed.dataset.src;
-    };
-    if ("IntersectionObserver" in window) {
-      const mapObserver = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          loadMap();
-          mapObserver.disconnect();
-        }
-      }, { rootMargin: "400px 0px" });
-      mapObserver.observe(mapsEmbed);
-    } else {
-      loadMap();
+    // El mensaje y el acceso a Maps permanecen disponibles si Google tarda o está bloqueado.
+    const markMapLoaded = () => mapsEmbed.classList.add("is-loaded");
+    mapsEmbed.addEventListener("load", markMapLoaded);
+    if (document.readyState === "complete") {
+      // El iframe puede haber terminado antes de que se registrara el evento.
+      mapsEmbed.classList.add("is-loaded");
     }
   }
 

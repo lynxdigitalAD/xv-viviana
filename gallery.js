@@ -34,25 +34,28 @@
       { duration: 240, easing: 'ease-out' }
     );
   }
+  let request = 0;
   function showPhoto(direction) {
     current = (current + direction + photos.length) % photos.length;
-    photo.src = photos[current];
-    photo.alt = `Foto ${current + 1} de ${photos.length} de Viviana`;
-    status.textContent = `Foto ${current + 1} de ${photos.length}`;
+    const index = current;
+    const generation = ++request;
+    const nextPhoto = new Image();
+    nextPhoto.onload = () => {
+      if (generation !== request) return;
+      photo.src = photos[index];
+      photo.alt = `Foto ${index + 1} de ${photos.length} de Viviana`;
+      status.textContent = `Foto ${index + 1} de ${photos.length}`;
+    };
+    nextPhoto.onerror = () => {
+      if (generation !== request) return;
+      current = Number(photo.alt.match(/Foto (\d+)/)?.[1] || 1) - 1;
+      status.textContent = 'No se pudo cargar la foto. Inténtalo de nuevo.';
+    };
+    nextPhoto.src = photos[index];
   }
   const previous = document.getElementById("gallery-previous");
   const next = document.getElementById("gallery-next");
   previous.addEventListener("click", () => { animateButton(previous); showPhoto(-1); });
   next.addEventListener("click", () => { animateButton(next); showPhoto(1); });
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        showPhoto(0);
-        observer.disconnect();
-      }
-    }, { rootMargin: "600px 0px" });
-    observer.observe(gallery);
-  } else {
-    showPhoto(0);
-  }
+  status.textContent = `Foto 1 de ${photos.length}`;
 })();

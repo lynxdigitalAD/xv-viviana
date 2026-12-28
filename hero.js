@@ -21,52 +21,47 @@ openButton.addEventListener("click", () => {
   window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToNextSection));
 }, { once: true });
 
-// Cargar las ilustraciones por proximidad a la sección visible.
-document.addEventListener("DOMContentLoaded", () => {
-  function loadImage(image) {
-    if (!image.dataset.src) return;
-    if (image.dataset.srcset) {
-      image.sizes = image.dataset.sizes || "100vw";
-      image.srcset = image.dataset.srcset;
-      delete image.dataset.srcset;
-      delete image.dataset.sizes;
-    }
-    image.src = image.dataset.src;
-    delete image.dataset.src;
+
+// Las imágenes tienen src y dimensiones desde el HTML. Recuperar fallos de red sin
+// dejar el texto de una sección sobre un fondo vacío.
+function recoverIllustration(image) {
+  if (!(image instanceof HTMLImageElement) || image.dataset.recovery === 'done') return;
+  const fallback = image.dataset.fallback;
+  if (fallback && image.dataset.recovery !== 'fallback') {
+    image.dataset.recovery = 'fallback';
+    image.removeAttribute('srcset');
+    image.removeAttribute('sizes');
+    image.src = fallback;
+    return;
   }
-
-  document.addEventListener("error", (event) => {
-    const image = event.target;
-    if (image instanceof HTMLImageElement && image.dataset.fallback) {
-      const fallback = image.dataset.fallback;
-      delete image.dataset.fallback;
-      image.removeAttribute("srcset");
-      image.removeAttribute("sizes");
-      image.src = fallback;
+  if (image.dataset.recovery === 'retry') {
+    image.dataset.recovery = 'done';
+    const preview = image.style.getPropertyValue('--image-preview');
+    if (preview && image.parentElement) {
+      image.parentElement.style.setProperty('--section-preview', preview);
+      image.parentElement.classList.add('has-section-preview');
+      image.classList.add('image-unavailable');
     }
-  }, true);
-
-  const images = [...document.querySelectorAll("img[data-src]")];
-  const firstImages = [...document.querySelectorAll(
-    "#family img[data-src], .section-transition--cover img[data-src]"
-  )];
-  const cover = document.querySelector(".hero-image");
-  const prepareFirst = () => firstImages.forEach(loadImage);
-  if (cover?.complete) prepareFirst();
-  else cover?.addEventListener("load", prepareFirst, { once: true });
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        loadImage(target);
-        observer.unobserve(target);
-      });
-    }, { rootMargin: "700px 0px" });
-    images.forEach((image) => observer.observe(image));
-  } else {
-    images.forEach(loadImage);
+    return;
   }
-
-  openButton.addEventListener("click", prepareFirst, { once: true });
+  const source = image.currentSrc || image.src;
+  if (!source || source.startsWith('data:')) return;
+  image.dataset.recovery = 'retry';
+  window.setTimeout(() => {
+    const url = new URL(source, location.href);
+    url.searchParams.set('retry', '1');
+    image.removeAttribute('srcset');
+    image.src = url.href;
+  }, 800);
+}
+document.addEventListener('error', event => recoverIllustration(event.target), true);
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('img[src]').forEach(image => {
+    if (image.complete && !image.naturalWidth) recoverIllustration(image);
+  });
+  const family = document.querySelector('.family-artwork > img');
+  const prepareFirst = () => {
+    if (family && !family.complete) family.fetchPriority = 'high';
+  };
+  openButton.addEventListener('click', prepareFirst, { once: true });
 });

@@ -1062,3 +1062,40 @@ body.is-locked main > :not(#hero) { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .moments-background-glints { display: none; }
 }
+
+/* Vista previa inmediata de las ilustraciones principales durante su descarga. */
+img[style*="--image-preview"] {
+  background-image: var(--image-preview);
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+}
+.family-artwork > img[style*="--image-preview"] { background-position: 50% 42%; }
+
+.maps-location-panel { position: relative; }
+.maps-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: #263956;
+  background: #e2e8f1;
+  font: 600 14px/1.4 Georgia, serif;
+}
+.maps-embed { position: relative; }
+.maps-embed.is-loaded + .maps-loading { display: none; }
+.maps-embed:not(.is-loaded) { opacity: 0; }
+.maps-embed.is-loaded { opacity: 1; }
+
+.maps-loading { pointer-events: none; }
+.maps-embed.is-loaded + .maps-loading { display: none; }
+
+.has-section-preview {
+  background-image: var(--section-preview) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+.family-artwork.has-section-preview { background-position: 50% 42% !important; }
+.image-unavailable { opacity: 0; }
