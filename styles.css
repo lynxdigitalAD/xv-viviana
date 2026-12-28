@@ -1136,3 +1136,20 @@ img[style*="--image-preview"] {
   color: #49345e;
   text-shadow: 0 1px 2px #f9efff, 0 0 5px #f9efff;
 }
+
+/* Champagne, pearl pink and ivory text over the moments photo. */
+.share-moments .share-moments-content h2 {
+  color: #ffe2a8;
+  -webkit-text-stroke: 1px #17152e;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px #17152e, 0 0 5px #17152e;
+}
+.share-moments .share-moments-content p:first-of-type { color: #ffd1e5; }
+.share-moments .share-moments-content p:not(:first-of-type) { color: #fff6e8; }
+.share-moments .share-moments-content p {
+  -webkit-text-stroke: .8px #17152e;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px #17152e, 0 0 4px #17152e;
+}
+.share-moments .share-moments-content p:first-of-type::before,
+.share-moments .share-moments-content p:first-of-type::after { color: #ffd1e5; }
