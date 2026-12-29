@@ -1177,10 +1177,13 @@ img[style*="--image-preview"] {
 }
 .maps-section .maps-card > .maps-reception-label {
   width: 72%;
-  bottom: calc(100% + 1.5cqw);
+  bottom: calc(100% - 0.35cqw);
 }
 .maps-section .maps-card .maps-reception-art {
   display: block;
   width: 100%;
   height: auto;
 }
+
+.art-glints--reception { --glint-core: #fff0e9; --glint-color: #ff8faa; }
+.art-glints--reception .art-glint::before { width: 3px; height: 130%; }
