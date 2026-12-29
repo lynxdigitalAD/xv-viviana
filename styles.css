@@ -121,6 +121,15 @@ body.is-locked main > :not(#hero) { display: none !important; }
           drop-shadow(0 -.22cqw 0 #08080c)
           drop-shadow(0 .55cqw .65cqw rgba(0, 0, 0, .8));
 }
+@media (min-width: 641px) {
+  .countdown-date-image {
+    filter: drop-shadow(.09cqw 0 0 #211923)
+            drop-shadow(-.09cqw 0 0 #211923)
+            drop-shadow(0 .09cqw 0 #211923)
+            drop-shadow(0 -.09cqw 0 #211923)
+            drop-shadow(0 .45cqw .65cqw rgba(0, 0, 0, .65));
+  }
+}
 .countdown-overlay { position: absolute; inset: 60% 2% auto; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5%; align-items: start; pointer-events: none; }
 .countdown-watch { position: relative; width: 100%; aspect-ratio: 924 / 1201; }
 .countdown-watch img { display: block; width: 100%; height: 100%; object-fit: contain; }
