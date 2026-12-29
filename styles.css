@@ -1157,7 +1157,7 @@ img[style*="--image-preview"] {
 /* Improve readability over the photograph in Comparte tus momentos. */
 .share-moments { overflow: hidden; }
 .share-moments > .extra-artwork-image {
-  filter: blur(1px);
+  filter: blur(0.5px);
   transform: scale(1.008);
 }
 .share-moments .share-moments-content h2 {
