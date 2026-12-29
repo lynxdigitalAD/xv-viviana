@@ -1176,7 +1176,7 @@ img[style*="--image-preview"] {
   transform: translateX(-50%);
 }
 .maps-section .maps-card > .maps-reception-label {
-  width: 57%;
+  width: 72%;
   bottom: calc(100% + 1.5cqw);
 }
 .maps-section .maps-card .maps-reception-art {
