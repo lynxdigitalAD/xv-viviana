@@ -106,7 +106,22 @@ body.is-locked main > :not(#hero) { display: none !important; }
   transform: translateX(-50%);
   pointer-events: none;
 }
-.countdown-overlay { position: absolute; inset: 54% 2% auto; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5%; align-items: start; pointer-events: none; }
+.countdown-date-image {
+  position: absolute;
+  z-index: 1;
+  top: 43%;
+  left: 50%;
+  width: 87%;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(.22cqw 0 0 #08080c)
+          drop-shadow(-.22cqw 0 0 #08080c)
+          drop-shadow(0 .22cqw 0 #08080c)
+          drop-shadow(0 -.22cqw 0 #08080c)
+          drop-shadow(0 .55cqw .65cqw rgba(0, 0, 0, .8));
+}
+.countdown-overlay { position: absolute; inset: 60% 2% auto; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5%; align-items: start; pointer-events: none; }
 .countdown-watch { position: relative; width: 100%; aspect-ratio: 924 / 1201; }
 .countdown-watch img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .watch-content { position: absolute; top: 50.5%; left: 50%; display: flex; width: 74%; transform: translate(-50%, -50%); flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; }
@@ -930,11 +945,11 @@ body.is-locked main > :not(#hero) { display: none !important; }
   font-size: clamp(15px, 4.2cqw, 21px);
   line-height: 1.2;
 }
-.guest-pass-inner .guest-confirmation > .guest-confirmation-deadline {
-  margin: .2rem auto .45rem;
+.guest-pass-inner .guest-confirmation-deadline {
+  margin: .55rem auto .15rem;
   color: #783858;
   font-weight: 600;
-  font-size: clamp(15px, 4.2cqw, 21px);
+  font-size: clamp(18px, 5.2cqw, 26px);
   line-height: 1.2;
 }
 
