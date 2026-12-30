@@ -185,7 +185,7 @@
       identity.forEach((element) => { element.hidden = false; });
       title.hidden = true; title.textContent = originalTitle;
       description.textContent = originalDescription;
-      if (deadline) deadline.hidden = false;
+      if (deadline) deadline.hidden = data.showConfirmationDeadline === false;
       button.hidden = false;
       button.disabled = false;
       status.textContent = '';
